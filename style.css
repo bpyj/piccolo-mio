@@ -1,0 +1,307 @@
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:"Comic Sans MS","Trebuchet MS",sans-serif;
+  background:linear-gradient(#bdefff,#fff4c7);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:16px;
+}
+
+.book{
+  width:100%;
+  max-width:900px;
+  height:92vh;
+  max-height:680px;
+  background:#fffdf5;
+  border-radius:28px;
+  box-shadow:0 12px 35px rgba(0,0,0,0.18);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.page-container{
+  flex:1;
+  min-height:0;
+  display:flex;
+}
+
+.page{
+  width:100%;
+  flex:1;
+  min-height:0;
+  border:4px solid #f4d58d;
+  border-radius:24px;
+  padding:18px;
+  background:#fffaf0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.story-layout{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.image-box{
+  flex:0 0 58%;
+  min-height:0;
+  border-radius:24px;
+  overflow:hidden;
+  background:#eefaff;
+}
+
+.image-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.story-text{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  background:white;
+  border-radius:20px;
+  padding:18px;
+  font-size:22px;
+  line-height:1.45;
+  color:#3b3b3b;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.cover,
+.end{
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.cover h1,
+.end h1{
+  color:#2f6f9f;
+  margin:0;
+}
+
+.cover h1{
+  font-size:36px;
+}
+
+.end h1{
+  font-size:42px;
+}
+
+.cover p,
+.end p{
+  font-size:22px;
+  color:#555;
+}
+
+.cover-art{
+  width:75%;
+  max-width:420px;
+  height:280px;
+  border-radius:24px;
+  overflow:hidden;
+  background:#eefaff;
+  margin:20px 0;
+  box-shadow:0 6px 18px rgba(0,0,0,0.12);
+}
+
+.cover-art img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+button{
+  border:none;
+  background:#ffb347;
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  border-radius:18px;
+  padding:12px 22px;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:0.4;
+  cursor:not-allowed;
+}
+
+.start-btn{
+  font-size:22px;
+  border-radius:22px;
+  padding:14px 30px;
+  margin-top:10px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* LANDSCAPE */
+@media (orientation: landscape) and (min-width:700px){
+
+  .book{
+    gap:0;
+    position:relative;
+  }
+
+  .story-layout{
+    flex-direction:row;
+  }
+
+  .image-box{
+    flex:0 0 62%;
+    height:100%;
+  }
+
+  .story-text{
+    flex:1;
+    max-height:100%;
+    overflow-y:auto;
+    font-size:24px;
+  }
+
+  /* LANDSCAPE COVER PAGE */
+  .cover{
+    justify-content:center;
+    gap:8px;
+  }
+
+  .cover h1{
+    font-size:30px;
+    line-height:1.1;
+    margin:0 0 4px 0;
+  }
+
+  .cover-art{
+    width:82%;
+    max-width:720px;
+    height:340px;
+    margin:0;
+    position:relative;
+    background:#eefaff;
+  }
+
+  .cover-art img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    transform:none;
+    background:#eefaff;
+  }
+
+  .cover p{
+    font-size:18px;
+    opacity:0.82;
+    margin:6px 0 0 0;
+  }
+
+  /* Hide Start Story button only in landscape cover */
+  .cover .start-btn{
+    display:none;
+  }
+
+  .controls{
+    display:block;
+    padding:0;
+  }
+
+  #prevBtn,
+  #nextBtn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:50;
+    width:58px;
+    height:58px;
+    padding:0;
+    border-radius:50%;
+    font-size:0;
+    background:rgba(255,179,71,0.92);
+    box-shadow:0 6px 18px rgba(0,0,0,0.18);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  #prevBtn::before{
+    content:"‹";
+    font-size:46px;
+    line-height:1;
+  }
+
+  #nextBtn::before{
+    content:"›";
+    font-size:46px;
+    line-height:1;
+  }
+
+  #prevBtn{
+    left:10px;
+  }
+
+  #nextBtn{
+    right:10px;
+  }
+
+}
+
+/* SMALL MOBILE */
+@media (max-width:480px){
+
+  body{
+    padding:8px;
+  }
+
+  .book{
+    height:94vh;
+    padding:12px;
+  }
+
+  .page{
+    padding:12px;
+  }
+
+  .cover h1{
+    font-size:28px;
+  }
+
+  .story-text{
+    font-size:19px;
+    padding:14px;
+  }
+
+  button{
+    font-size:16px;
+    padding:10px 16px;
+  }
+
+  .start-btn{
+    font-size:20px;
+    padding:12px 24px;
+  }
+
+}
